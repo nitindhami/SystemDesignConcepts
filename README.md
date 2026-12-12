@@ -43,6 +43,18 @@ SystemDesignConcepts/
     └── checklist.html
 ```
 
+## Self-Paced Learning Library
+
+The repository also contains a growing, syllabus-aligned study library with detailed topic notes and a separate question bank:
+
+- [Learning library](learning/README.md)
+- [Topic index](learning/topics/README.md)
+- [Question bank](learning/question-bank/README.md)
+- [Microservices Observability & Distributed Tracing notes](learning/topics/microservices-observability-and-distributed-tracing.md)
+- [Observability question bank](learning/question-bank/microservices-observability-and-distributed-tracing.md)
+
+New topics can be added using the templates and workflow in the learning library.
+
 ## Run Locally
 
 Option 1: open `index.html` directly in your browser.
@@ -74,6 +86,8 @@ Then open `http://localhost:8000`.
    - `id`, `title`, `module`, `difficulty`, `studyTime`, `tags`, `order`, `summary`, `quiz`, `diagram`
 3. (Optional) add the topic ID to one or more entries in `window.LEARNING_PATHS`.
 4. Refresh the site. Cards and roadmap update automatically.
+
+For full-length study notes and interview practice, follow the separate [learning library](learning/README.md).
 
 ## Notes
 
