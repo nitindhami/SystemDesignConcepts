@@ -21,9 +21,9 @@
 - **🚀 Interview depth** — extra engineering detail for senior and FAANG-style interviews.
 - **🔗 Bridge** — a connection to resilience, security, messaging, APIs, cloud, or SLOs.
 
-> **The class starting point:** trace a request from the orchestrator through checkout, payment, and cart; let an SDK emit telemetry out of band; separate the data plane from its control plane. The syllabus places this in microservices, resilience, observability, and security. The rest of this guide builds from that base.
+> **📘 Class starting point:** trace a request from the orchestrator through checkout, payment, and cart; let an SDK emit telemetry out of band; separate the data plane from its control plane.
 
-The class summary introduces distributed request tracing across an orchestration service and checkout, payment, and cart services; an SDK that emits telemetry out of band; and the control plane/data plane split. The syllabus situates this inside microservices, resilience, observability, and security, and names metrics, logs, traces, Prometheus, Grafana, SLI/SLO/SLA, case studies, and production monitoring. Everything beyond those points is identified as interview depth.
+**Syllabus map:** this topic sits in the microservices, resilience, observability, and security module, alongside metrics/logs/traces, Prometheus and Grafana, and SLI/SLO/SLA. The rest of this guide adds the engineering depth needed to design and defend these systems in interviews.
 
 ## Learning path
 
@@ -66,7 +66,7 @@ A microservice request has the same problem. One user action may cross a gateway
 
 These signals complement each other. Metrics detect a broad symptom; traces localize a request path; logs explain an event in context. A metric alert can link to example traces, and a trace can link to relevant logs. None replaces the others.
 
-**[Interview depth] Profiles** show where CPU or memory is spent inside a process. **Events** are discrete facts such as a deployment, failover, or feature flag change. **Exemplars** associate an aggregated metric observation with a representative trace ID.
+🚀 **Extra signals:** profiles show where CPU or memory is spent inside a process. Events record discrete facts such as a deployment or failover. Exemplars link an aggregate metric observation to a representative trace.
 
 ### 🧠 A quick mental model
 
@@ -309,7 +309,7 @@ An **error budget** is the tolerated unreliability implied by an SLO. Burn-rate 
 
 Example: if the checkout SLO is 99.9% successful requests per rolling 28 days, define whether a timeout is failed, how retries count, and whether synthetic checks are included. A fast burn may warrant rollback or traffic reduction; a slow burn may prompt a ticket. Tie response to the actual service objective and business criticality.
 
-**[Bridge]** Resilience features (timeouts, retries with backoff/jitter, circuit breakers, bulkheads, graceful degradation) should be observable. Measure attempts as well as logical requests: retries can make dependency request rate much higher than user traffic and hide a failure if only final outcomes are counted.
+🔗 **Bridge to resilience:** timeouts, retries with backoff/jitter, circuit breakers, bulkheads, and graceful degradation should all be observable. Measure attempts as well as logical requests: retries can make dependency traffic much higher than user traffic and hide a failure if you count only final outcomes.
 
 ## 8. Failure modes and resilience
 
